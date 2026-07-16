@@ -13,7 +13,7 @@ function App() {
     "Science",
     "Bestseller",
     "Children",
-  ]; // [cite: 49-56]
+  ]; 
 
   const [books, setBooks] = useState([
     {
@@ -37,9 +37,9 @@ function App() {
       available: true,
       image: "https://static.fnac-static.com/multimedia/Images/PT/NR/f7/9a/48/4758263/1507-1.jpg",
     },
-  ]); // [cite: 201-222]
+  ]); 
 
-  const [selectedCategory, setSelectedCategory] = useState("All"); // [cite: 224]
+  const [selectedCategory, setSelectedCategory] = useState("All"); 
   const [search, setSearch] = useState(""); 
   const [showForm, setShowForm] = useState(false); 
 
@@ -51,18 +51,17 @@ function App() {
     .filter((b) => b.title.toLowerCase().includes(search.toLowerCase()));
 
   const addBook = (newBook) => {
-    setBooks([...books, newBook]); // [cite: 233]
-    setShowForm(false); // [cite: 234]
+    setBooks([...books, newBook]); 
+    setShowForm(false);
   };
 
   const toggleAvailability = (index) => {
-    // Находим правильный индекс в оригинальном массиве books
     const bookToToggle = filteredBooks[index];
     const originalIndex = books.findIndex(b => b.title === bookToToggle.title);
     
     const updated = [...books];
-    updated[originalIndex].available = !updated[originalIndex].available; // [cite: 237]
-    setBooks(updated); // [cite: 238]
+    updated[originalIndex].available = !updated[originalIndex].available; 
+    setBooks(updated);
   };
 
   return (
@@ -97,7 +96,6 @@ function App() {
           </button>
         </div>
         
-        {/* Условный рендеринг формы [cite: 144, 258] */}
         {showForm && (
           <AddBookForm categories={categories} onAddBook={addBook} />
         )}

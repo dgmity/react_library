@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 function AddBookForm({ categories, onAddBook }) {
-  const [title, setTitle] = useState(""); // [cite: 128]
-  const [author, setAuthor] = useState(""); // [cite: 129]
-  const [selectedCategories, setSelectedCategories] = useState([]); // [cite: 130]
+  const [title, setTitle] = useState(""); 
+  const [author, setAuthor] = useState(""); 
+  const [selectedCategories, setSelectedCategories] = useState([]); 
 
   const handleCheckboxChange = (category) => {
     if (selectedCategories.includes(category)) {
@@ -26,8 +26,7 @@ function AddBookForm({ categories, onAddBook }) {
     };
 
     onAddBook(newBook);
-    
-    // Сброс формы
+
     setTitle("");
     setAuthor("");
     setSelectedCategories([]);
